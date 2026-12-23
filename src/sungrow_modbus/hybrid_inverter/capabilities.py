@@ -518,6 +518,13 @@ ABSENT_ON_FIRMWARE: dict[str, frozenset[Capability]] = {
     "SAPPHIRE-H_01011.51.05": frozenset(
         {Capability.FIRMWARE_VERSIONS, Capability.METER_CHANNEL_2}
     ),
+    # Hung up on again, like 95.03: an SH10RT-V112 on its own LAN port, read
+    # through a Modbus proxy (2026-12-23), closed the connection on each of the
+    # four blocks every time they were read, every other block answering. The
+    # proxy's one session is shared, so its other clients lost it as well.
+    "SAPPHIRE-H_01011.71.21": frozenset(
+        {Capability.FIRMWARE_VERSIONS, Capability.METER_CHANNEL_2}
+    ),
 }
 
 #: What register 5002 reports. Asking beats inferring, so this outranks the
