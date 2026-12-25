@@ -3780,3 +3780,7 @@ The thirty-first reading of that SH10RT-V112 (#786): the first effects watched o
 ## [2026-12-25] updated | an interrupted InfluxDB copy resumes
 
 On a maintainer installation's InfluxDB 1.x the copy filled the server's write caches faster than they flushed (each old shard keeps its cache until idle for 10 minutes) and the kernel killed the server for memory; its restart replayed the writes. A rerun then found nothing to copy: the copied points had moved the new series' first point, so the cut-off with it. `influx_copy.py` now keeps the cut-offs in `influx_copy_plan.json` (added to, never re-planned), compares each time window before writing it, counts per window instead of over the whole history, and has `--pause`. Page: [adopting the legacy entity ids](concepts/legacy-id-adoption.md).
+
+## [2026-12-25] ingested | sh10rt-v112-3p-thesimplez-anon-55803554530-battery-sbr128-meter-direct-lan
+
+[TheSimpleZ](entities/installation-thesimplez.md)'s SH10RT-V112 on `SAPPHIRE-H_01011.71.21`, the first reading of that version: 13200, 13250, 13265 and 13280 never answer, as on 95.03, 95.01 and 51.05. Pages: [the diagnosis](sources/sh10rt-v112-3p-thesimplez-anon-55803554530-battery-sbr128-meter-direct-lan-summary.md), [71.21](entities/firmware-sapphire-h-01011-71-21.md).
